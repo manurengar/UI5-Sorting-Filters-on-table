@@ -1,0 +1,46 @@
+<mvc:View xmlns:fb="sap.ui.comp.filterbar"
+	xmlns:form="sap.ui.layout.form" controllerName="mrg.dummy.controller.Main" displayBlock="true"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	xmlns:core="sap.ui.core" core:require="{
+		formatter: 'mrg/dummy/model/formatter'
+	}">
+
+	<Page title="JSON Model Example">
+		<content>
+			<form:SimpleForm id="spForm" editable="true" layout="ResponsiveGridLayout" labelSpanXL="3" labelSpanL="3" labelSpanM="3" labelSpanS="12" columnsXL="1" columnsL="1" columnsM="1">
+				<form:content>
+					<Label id="labelFirstName" labelFor="inputFirstName" text="First Name"></Label>
+					<Input id="inputFirstName" value="{jsonModel>/firstname}"></Input>
+					<Label id="labelLastName" labelFor="" text="Last Name"></Label>
+					<Input id="inputLastName" value="{jsonModel>/lastname}"></Input>
+				</form:content>
+			</form:SimpleForm>
+			<fb:FilterBar id="filterbar" search=".onSearch" clear=".onClear" showClearOnFB="true" showFilterConfiguration="false">
+				<fb:filterGroupItems>
+					<fb:FilterGroupItem id="fbItemSkillLevel" label="Skill level" name="Skill level" groupName="group1" visibleInFilterBar="true">
+						<fb:control>
+							<Select id="selectSkillLevel" items="{filter>/skillLevels}" forceSelection="false" resetOnMissingKey="true">
+								<items>
+									<core:Item id="selectItemTemplate" key="{filter>key}" text="{filter>key}"></core:Item>
+								</items>
+							</Select>
+						</fb:control>
+					</fb:FilterGroupItem>
+				</fb:filterGroupItems>
+			</fb:FilterBar>
+			<List id="detail_list" headerText="Hobbies" items="{jsonModel>/hobbies}">
+				<headerToolbar>
+					<OverflowToolbar id="hobbiesToolBar" style="Clear">
+						<Title id="TitleHobbies" text="Hobbies"></Title>
+						<ToolbarSpacer id="ToolbarSpacer"></ToolbarSpacer>
+						<Button id="SortButton" tooltip="Sort items" icon="sap-icon://sort" press="openViewSettingsDialog"></Button>
+					</OverflowToolbar>
+				</headerToolbar>
+				<items>
+					<StandardListItem id="detail_item" title="{jsonModel>name}" info="Skill Level: {jsonModel>skillLevel}"></StandardListItem>
+				</items>
+			</List>
+		</content>
+	</Page>
+</mvc:View>

@@ -1,0 +1,10 @@
+<core:FragmentDefinition xmlns="sap.m"
+  xmlns:core="sap.ui.core">
+  <ViewSettingsDialog id="viewSettingsDialog" title="View Settings" confirm=".onConfirm">
+    <sortItems>
+      <ViewSettingsItem id="sortItemName" text="Name" key="name" selected="true"></ViewSettingsItem>
+      <ViewSettingsItem id="sortItemSkillLevel" text="Skill Level" key="skillLevel"></ViewSettingsItem>
+    </sortItems>
+    <customTabs/>
+  </ViewSettingsDialog>
+</core:FragmentDefinition>
